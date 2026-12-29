@@ -29,6 +29,7 @@
   <meta name="twitter:image" content="https://projects.universalgaming.us/social-preview-v3.png">
   <meta name="twitter:image:alt" content="Universal Gaming Network project banner">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"UGN Media","url":"https://media.universalgaming.us/","description":"Explore Universal Gaming Network’s interactive video archive. Pick a disc, fire up the virtual CRT and discover videos from the UGN community."}</script>
+<style>#ugn-visit-counter{display:inline-flex;align-items:center;vertical-align:middle;width:max-content;max-width:100%;padding:4px 7px;border:1px solid #514373;border-radius:6px;background:#10162a;color:#e6edff;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none;box-sizing:border-box}#ugn-visit-counter img{display:block;height:20px;width:auto;max-width:100%;object-fit:contain}#ugn-visit-counter[hidden],#ugn-visit-counter [hidden]{display:none!important}</style>
 </head>
 <body>
   <main id="app">
@@ -37,7 +38,7 @@
     <div class="grain" aria-hidden="true"></div>
     <div id="intro" class="intro"><div class="boot-logo">U<span>G</span>N</div><div class="boot-bar"><i></i></div><p>INITIALIZING MEDIA ARCHIVE <span id="boot-percent">0%</span></p></div>
     <header class="topbar">
-      <a class="brand" href="./" aria-label="UGN Media home"><span class="brand-mark">UGN<span class="star">✦</span></span><span class="brand-type"><strong>MEDIA</strong><small>UNIVERSAL GAMING NETWORK</small></span></a>
+      <a class="brand" href="./" aria-label="UGN Media home"><span class="brand-mark">UGN<span class="star">✦</span></span><span class="brand-type"><strong>MEDIA</strong><small>UNIVERSAL GAMING NETWORK</small><span id="ugn-visit-counter" title="Total page visits, including repeat visits" hidden><span id="ugn-visit-fallback" role="status">Visits: …</span><img id="ugn-visit-badge" alt="Total page visits, including repeat visits" height="20" referrerpolicy="no-referrer" hidden></span></span></a>
       <div class="location-pill"><span class="blink-dot"></span> ARCHIVE <span class="slash">/</span> SECTOR 07 <span class="slash">/</span> <span id="time-label">02:13 AM</span></div>
       <nav class="links" aria-label="External links">
         <a href="https://universalgaming.us/" target="_blank" rel="noopener noreferrer">WEBSITE <span>↗</span></a>
@@ -80,5 +81,21 @@
     <div id="scene-fallback" class="scene-fallback" hidden><div class="fallback-window"><span>✦ &nbsp; UGN MEDIA</span><p>THE GALACTIC VIDEO ARCHIVE</p><button id="fallback-open" class="primary-button" type="button">OPEN DVD COLLECTION ↗</button></div></div>
   </main>
   <script type="module" src="./app.js"></script>
+<script>
+/* UGN public page-visit counter; no requests on local previews. */
+(function(){
+ const official=location.hostname==="media.universalgaming.us";
+ const legacy=location.hostname==='universal-gaming.github.io'&&(location.pathname==="/UGN-Media"||location.pathname.startsWith("/UGN-Media/"));
+ if(location.protocol!=='https:'||(!official&&!legacy))return;
+ const counter=document.getElementById('ugn-visit-counter'),fallback=document.getElementById('ugn-visit-fallback'),badge=document.getElementById('ugn-visit-badge');
+ if(!counter||!fallback||!badge||badge.hasAttribute('src'))return;
+ counter.hidden=false;
+ const unavailable=()=>{badge.hidden=true;fallback.hidden=false;fallback.textContent='Visits: —';counter.title='Visit counter unavailable';};
+ const timeout=setTimeout(unavailable,10000);
+ badge.onload=()=>{clearTimeout(timeout);badge.hidden=false;fallback.hidden=true;counter.title='Total page visits, including repeat visits';};
+ badge.onerror=()=>{clearTimeout(timeout);unavailable();};
+ badge.src="https://hits.sh/universal-gaming.github.io/UGN-Media.svg?view=total&style=flat-square&label=Visits&color=4b367f&labelColor=10162a";
+})();
+</script>
 </body>
 </html>
