@@ -36,6 +36,8 @@ a.ugn-brain-button{box-sizing:border-box;display:inline-flex;align-items:center;
 a.ugn-brain-button::before{content:"✦";color:#9beaff;font-size:1.1em}
 a.ugn-brain-button:hover{background:linear-gradient(125deg,#20476a,#583480);border-color:#a3f1ff}
 a.ugn-brain-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+@media(max-width:850px){a.ugn-brain-mobile{display:inline-flex!important;pointer-events:auto;min-height:44px;margin-top:8px}}a.ugn-brain-mobile{display:none!important}
 </style>
 </head>
 <body>
@@ -60,7 +62,7 @@ a.ugn-brain-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
       <div class="eyebrow"><span class="sparkle">✧</span> YOUR VIDEOS. ANOTHER UNIVERSE.</div>
       <h1>Stay a while.<br><em>Press play.</em></h1>
       <p>A rainy night. An old computer. Your next adventure is somewhere in the stack.</p>
-      <button id="discover-button" type="button" class="text-button">EXPLORE THE COLLECTION <span>↗</span></button>
+      <button id="discover-button" type="button" class="text-button">EXPLORE THE COLLECTION <span>↗</span></button> <a class="ugn-brain-button ugn-brain-mobile" href="https://brain.universalgaming.us/">UGN Studios Brain</a>
     </section>
     <div class="desk-tag" id="desk-tag" aria-hidden="true"><span>◉</span> ARCHIVE ONLINE <span class="small-spacer">—</span> <span id="disc-count">01</span> DISCS LOADED</div>
     <div id="scene-hint" class="scene-hint" role="status" aria-live="polite">CLICK A DVD CASE TO EXPLORE</div>
